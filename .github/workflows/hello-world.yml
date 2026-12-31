@@ -1,14 +1,21 @@
 name: Hello World
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   greet:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Say Hello
         run: echo "Hello from GitHub Actions!"
       
-      - name: Print Current Date
-        run: date
+      - name: List repository files
+        run: ls -la
+      
+      - name: Display README
+        run: cat README.md
